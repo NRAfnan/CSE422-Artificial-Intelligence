@@ -6,7 +6,7 @@ Predictive modeling of student anxiety, stress, and depression levels using surv
 - Goal: identify students at risk for anxiety, stress, and depression based on academic-life responses.
 - Models: Logistic Regression, Gaussian Naive Bayes, Multilayer Perceptron (MLP), plus K-Means for exploratory clustering.
 - Best result: Logistic Regression achieved accuracy 0.9696 and weighted F1 0.9690 on the held-out test set.
-- Assets: main notebook [CSE422_Project.ipynb](CSE422_Project.ipynb), dataset [13.csv](13.csv), and summary report [CSE422 Project Report.pdf](CSE422%20Project%20Report.pdf).
+- Assets: main notebook [CSE422_Project.ipynb](CSE422_Project.ipynb), deep learning notebooks [CSE422_Project_with_Tensorflow.ipynb](CSE422_Project_with_Tensorflow.ipynb) and [CSE422_Project_with_Pytorch.ipynb](CSE422_Project_with_Pytorch.ipynb), dataset [13.csv](13.csv), and summary report [CSE422 Project Report.pdf](CSE422%20Project%20Report.pdf).
 
 ## Dataset
 - File: 13.csv (1,977 rows). Contains demographics, academic performance, and self-reported mental health indicators.
@@ -31,6 +31,8 @@ Predictive modeling of student anxiety, stress, and depression levels using surv
 
 ## Repository Structure
 - CSE422_Project.ipynb — full analysis, training, and visualizations.
+- CSE422_Project_with_Tensorflow.ipynb — TensorFlow/Keras implementation for experimenting with neural-network results.
+- CSE422_Project_with_Pytorch.ipynb — PyTorch implementation (mirrors the TensorFlow notebook structure) for comparing training behavior and metrics.
 - 13.csv — source dataset.
 - CSE422 Project Report.pdf — written summary of the work.
 
@@ -43,11 +45,19 @@ Predictive modeling of student anxiety, stress, and depression levels using surv
    .venv\Scripts\activate
    pip install pandas numpy scikit-learn matplotlib seaborn
    ```
+   Optional (only if you plan to run the deep learning notebooks locally):
+   ```bash
+   pip install tensorflow torch
+   ```
 3) Launch the notebook:
    ```bash
    jupyter notebook CSE422_Project.ipynb
    ```
    Keep `13.csv` in the project root so `pd.read_csv("13.csv")` works.
+
+   You can also open/run:
+   - [CSE422_Project_with_Tensorflow.ipynb](CSE422_Project_with_Tensorflow.ipynb)
+   - [CSE422_Project_with_Pytorch.ipynb](CSE422_Project_with_Pytorch.ipynb)
 
 ### Run on Google Colab
 1) Upload or open [CSE422_Project.ipynb](CSE422_Project.ipynb) in Colab.
@@ -65,6 +75,12 @@ Predictive modeling of student anxiety, stress, and depression levels using surv
    ```python
    !pip install -q pandas numpy scikit-learn matplotlib seaborn
    ```
+
+   For deep learning notebooks in Colab:
+   - TensorFlow notebook: [CSE422_Project_with_Tensorflow.ipynb](CSE422_Project_with_Tensorflow.ipynb)
+   - PyTorch notebook: [CSE422_Project_with_Pytorch.ipynb](CSE422_Project_with_Pytorch.ipynb)
+
+   Both notebooks are written to work with a Drive-mounted CSV path pattern. If you keep the CSV in Drive, update the `DATA_PATH` in the notebook to your Drive location.
 
 ## Working in the Notebook
 - Open [CSE422_Project.ipynb](CSE422_Project.ipynb) in VS Code, Jupyter, or Colab.
